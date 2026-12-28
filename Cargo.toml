@@ -1,0 +1,25 @@
+[package]
+name = "phoenix-packer"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Portable Discord Phoenix installer for Linux"
+publish = false
+
+[features]
+test-server = []
+
+[dependencies]
+attohttpc = { version = "0.32", default-features = false, features = ["tls-rustls-native-roots"] }
+brotli-decompressor = "6"
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+rustix = { version = "1", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
